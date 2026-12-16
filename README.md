@@ -120,3 +120,18 @@ The application was tested against scenarios covering:
 MCA – Artificial Intelligence and Machine Learning
 
 **Netsmartz**
+
+---
+
+## Live Demo
+
+Try the deployed application here:
+
+**[Launch BrightPath Course Advisor](https://mini-01-course-advisor.streamlit.app/)**
+
+The application is deployed using Streamlit Community Cloud and powered by GPT-4.1-mini on Microsoft Foundry.
+
+## Project Screenshots
+
+The application screenshot is available in `docs/screenshot.png`.
+
