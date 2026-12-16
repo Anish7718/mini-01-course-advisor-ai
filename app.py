@@ -7,6 +7,7 @@ does something (sends a message, moves a slider). st.session_state is how we
 remember things, such as the chat history, between those re-runs.
 """
 
+import os
 import streamlit as st
 
 from advisor import (
@@ -27,6 +28,20 @@ st.caption("Tell me your background and goal, and I'll suggest the right course.
 # ---------------------------------------------------------------------------
 # One-time setup, cached so it runs once, not on every re-run
 # ---------------------------------------------------------------------------
+# Load credentials from Streamlit Community Cloud Secrets.
+# Local development continues to use the .env file.
+try:
+    cloud_secrets = st.secrets
+except Exception:
+    cloud_secrets = {}
+
+for key in (
+    "AZURE_OPENAI_ENDPOINT",
+    "AZURE_OPENAI_API_KEY",
+    "AZURE_OPENAI_DEPLOYMENT",
+):
+    if key not in os.environ and key in cloud_secrets:
+        os.environ[key] = str(cloud_secrets[key])
 @st.cache_resource
 def load_advisor():
     settings = get_settings()
